@@ -247,7 +247,7 @@
       padding: 2.15rem;
       margin-bottom: 2.25rem;
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr;
       gap: 1.75rem;
       align-items: center;
     }
@@ -305,26 +305,6 @@
     .hero-contact-bar a:hover {
       color: var(--terracotta);
       border-bottom-color: var(--terracotta);
-    }
-
-    .hero-compass-plate {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      border: 1px solid var(--border);
-      background-color: var(--parchment);
-      min-width: 156px;
-    }
-
-    .hero-compass-caption {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: var(--ink-muted);
-      text-align: center;
-      margin-top: 0.5rem;
-      letter-spacing: 0.05em;
     }
 
     /* ==========================================================================
@@ -886,7 +866,7 @@
     }
 
     body.resume-mode .kpi-strip,
-    body.resume-mode #deployment-notes {
+    body.resume-mode .kpi-strip {
       display: none;
     }
 
@@ -907,8 +887,7 @@
       .telemetry-strip,
       header.site-header,
       .filter-row,
-      .action-controls,
-      #deployment-notes {
+      .action-controls {
         display: none !important;
       }
 
@@ -918,7 +897,7 @@
       }
 
       .hero-card {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: 1fr;
         box-shadow: none !important;
         border: 1px solid #000000;
         padding: 1rem;
@@ -949,12 +928,6 @@
     @media (max-width: 900px) {
       .hero-card {
         grid-template-columns: 1fr;
-      }
-
-      .hero-compass-plate {
-        flex-direction: row;
-        justify-content: flex-start;
-        gap: 1rem;
       }
 
       .kpi-strip {
@@ -1051,20 +1024,6 @@
           <span>in <a href="https://www.linkedin.com/in/maneesh-yadav-55a46034" target="_blank" rel="noopener noreferrer">linkedin.com/in/maneesh-yadav-55a46034</a></span>
           <span>⌘ <a href="https://github.com/Mannugithub" target="_blank" rel="noopener noreferrer">https://github.com/Mannugithub</a></span>
         </div>
-      </div>
-
-      <div class="hero-compass-plate">
-        <svg width="78" height="78" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="36" stroke="#1b3b2b" stroke-width="2" fill="#fbf9f4" />
-          <circle cx="40" cy="40" r="27" stroke="#9c7634" stroke-width="1" stroke-dasharray="3 2" />
-          <line x1="40" y1="6" x2="40" y2="74" stroke="#cfc5b0" stroke-width="1" />
-          <line x1="6" y1="40" x2="74" y2="40" stroke="#cfc5b0" stroke-width="1" />
-          <polygon points="40,10 46,40 40,34 34,40" fill="#b8522a" />
-          <polygon points="40,70 34,40 40,46 46,40" fill="#1b3b2b" />
-          <circle cx="40" cy="40" r="3.5" fill="#9c7634" stroke="#1b3b2b" stroke-width="1.2" />
-          <text x="40" y="9" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" font-weight="700" fill="#1b3b2b">N</text>
-        </svg>
-        <div class="hero-compass-caption">SURVEY &amp; EO<br />GWALIOR / NEW DELHI</div>
       </div>
     </section>
 
@@ -1540,31 +1499,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ========================================================================
-         6. GitHub Pages Deployment Notes
-         ======================================================================== -->
-    <section id="deployment-notes" class="survey-section">
-      <div class="section-head">
-        <div class="section-title-wrap">
-          <span class="section-idx">06 /</span>
-          <h2 class="section-heading">GitHub Pages Deployment Notes</h2>
-        </div>
-        <span class="section-note">ZERO-BUILD STATIC HOSTING</span>
-      </div>
-
-      <div class="deploy-box">
-        <p>
-          This application is a self-contained single-file <code class="inline-code">index.html</code> with embedded
-          cartographic styles, domain filtering, resume toggle, and print/PDF layout.
-        </p>
-        <ol class="deploy-steps">
-          <li>Save or upload this file as <code class="inline-code">index.html</code> in the root of your GitHub repository (for example under <code class="inline-code">https://github.com/Mannugithub</code>).</li>
-          <li>Commit and push <code class="inline-code">index.html</code> to your default branch (such as <code class="inline-code">main</code>).</li>
-          <li>In GitHub, open <strong>Settings → Pages</strong>, set <strong>Source</strong> to <em>Deploy from a branch</em>, choose your branch and <code class="inline-code">/ (root)</code> folder, and save to publish.</li>
-        </ol>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -1574,7 +1508,7 @@
         <a href="https://www.linkedin.com/in/maneesh-yadav-55a46034" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://github.com/Mannugithub" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <div></div>
+      <div>© 2026 Maneesh Yadav</div>
     </div>
   </footer>
 
