@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Metadata & Viewport for GitHub Pages and Mobile Responsiveness -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maneesh Yadav — Geospatial & Remote Sensing Specialist (10+ Years Experience). Portfolio, Projects, Key Skills, Experience, Credentials & Publications." />
+  <title>Maneesh Yadav — Geospatial &amp; Remote Sensing Portfolio</title>
+
+  <!-- Typography: Editorial Serif, Technical Monospace & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Retro Cartographic, Compass & Satellite Design Tokens
+       ========================================================================== */
+    :root {
+      --parchment: #f5f1e6;
+      --parchment-elevated: #fbf9f4;
+      --parchment-sunken: #eae3d2;
+      --forest: #1b3b2b;
+      --forest-soft: #29523e;
+      --terracotta: #b8522a;
+      --brass: #9c7634;
+      --ink: #17241e;
+      --ink-muted: #4b5a52;
+      --ink-faint: #75837b;
+      --border: #cfc5b0;
+      --graticule: rgba(27, 59, 43, 0.065);
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 2px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    body {
+      background-color: var(--parchment);
+      /* Fine coordinate graticule lines across the survey sheet */
+      background-image:
+        linear-gradient(to right, var(--graticule) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--graticule) 1px, transparent 1px);
+      background-size: 48px 48px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--forest);
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       Top Satellite & Graticule Telemetry Strip
+       ========================================================================== */
+    .telemetry-strip {
+      background-color: var(--forest);
+      color: var(--parchment);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      padding: 0.48rem 1.5rem;
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .telemetry-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .sat-beacon {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--terracotta);
+      border: 1px solid var(--parchment);
+      margin-right: 0.4rem;
+    }
+
+    /* ==========================================================================
+       Header & Navigation
+       ========================================================================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(245, 241, 230, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .brand-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--brass);
+      display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .nav-menu a {
+      position: relative;
+      padding: 0.2rem 0;
+      color: var(--ink);
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--terracotta);
+      transition: width 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--forest);
+    }
+
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+
+    .action-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      background-color: var(--parchment-elevated);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      background-color: var(--parchment-sunken);
+    }
+
+    .btn.active-view {
+      background-color: var(--brass);
+      color: var(--parchment-elevated);
+    }
+
+    .btn-print {
+      background-color: var(--forest);
+      color: var(--parchment-elevated);
+    }
+
+    .btn-print:hover {
+      background-color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       Main Layout Container
+       ========================================================================== */
+    .main-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 4.5rem;
+    }
+
+    /* ==========================================================================
+       Hero / Cartographic Profile Card
+       ========================================================================== */
+    .hero-card {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--forest);
+      padding: 2.15rem;
+      margin-bottom: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.2vw, 3.15rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--brass);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 66ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.3rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+    }
+
+    .hero-contact-bar a {
+      color: var(--forest);
+      border-bottom: 1px solid var(--brass);
+    }
+
+    .hero-contact-bar a:hover {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    .hero-compass-plate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      background-color: var(--parchment);
+      min-width: 156px;
+    }
+
+    .hero-compass-caption {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       KPI / Milestone Strip
+       ========================================================================== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 3.25rem;
+    }
+
+    .kpi-box {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.3rem;
+    }
+
+    /* ==========================================================================
+       Section Headings
+       ========================================================================== */
+    section.survey-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .section-idx {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Domain Filter Bar & Project Cards
+       ========================================================================== */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.4rem 0.8rem;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--parchment-elevated);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      background-color: var(--parchment-sunken);
+    }
+
+    .filter-chip.active {
+      background-color: var(--forest);
+      color: var(--parchment-elevated);
+      border-color: var(--ink);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.45rem;
+    }
+
+    .project-card {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--brass);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-org {
+      color: var(--ink-faint);
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.55rem;
+    }
+
+    .project-summary {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .project-bullets {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--ink);
+      margin-bottom: 1.1rem;
+    }
+
+    .project-bullets li {
+      position: relative;
+      padding-left: 1.05rem;
+      margin-bottom: 0.32rem;
+    }
+
+    .project-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--terracotta);
+      font-family: var(--font-mono);
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      background-color: var(--parchment-sunken);
+      border: 1px solid var(--border);
+      color: var(--forest);
+      padding: 0.18rem 0.48rem;
+    }
+
+    /* ==========================================================================
+       Key Skills Matrix
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.3rem 1.45rem;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-cat {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .skill-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--brass);
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 0.3rem 0.58rem;
+      background-color: var(--parchment);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       Experience Timeline
+       ========================================================================== */
+    .exp-timeline {
+      position: relative;
+      border-left: 2px solid var(--ink);
+      margin-left: 0.6rem;
+      padding-left: 1.65rem;
+    }
+
+    .exp-row {
+      position: relative;
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.3rem 1.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-row::before {
+      content: '';
+      position: absolute;
+      left: -2.16rem;
+      top: 1.45rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--terracotta);
+      border: 2px solid var(--ink);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-role {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .exp-dates {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--forest);
+      background-color: var(--parchment-sunken);
+      border: 1px solid var(--border);
+      padding: 0.16rem 0.5rem;
+    }
+
+    .exp-org {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--brass);
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .exp-list {
+      list-style: none;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       Education, Credentials, Publications & References
+       ========================================================================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.45rem;
+    }
+
+    .panel-box {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.35rem 1.45rem;
+    }
+
+    .panel-box h3 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--forest);
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item {
+      padding-bottom: 0.8rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .edu-score {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--terracotta);
+      margin-top: 0.2rem;
+    }
+
+    .cred-list {
+      list-style: none;
+    }
+
+    .cred-list li {
+      position: relative;
+      font-size: 0.86rem;
+      color: var(--ink);
+      padding: 0.45rem 0 0.45rem 1.15rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .cred-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cred-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 0.52rem;
+      font-size: 0.72rem;
+      color: var(--brass);
+    }
+
+    .pub-card {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.05rem 1.3rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .pub-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.22rem;
+    }
+
+    .pub-title {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.22rem;
+    }
+
+    .pub-authors {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .pub-venue {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--forest);
+    }
+
+    .ref-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .ref-card {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.05rem 1.25rem;
+    }
+
+    .ref-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--forest);
+    }
+
+    .ref-desc {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .ref-contact {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       GitHub Pages Deployment Notes Box
+       ========================================================================== */
+    .deploy-box {
+      background-color: var(--parchment-elevated);
+      border: 1.5px solid var(--ink);
+      padding: 1.35rem 1.5rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .deploy-steps {
+      list-style: none;
+      margin-top: 0.65rem;
+    }
+
+    .deploy-steps li {
+      position: relative;
+      padding-left: 1.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .deploy-steps li::before {
+      content: '0' counter(step-counter);
+      counter-increment: step-counter;
+      position: absolute;
+      left: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .deploy-steps {
+      counter-reset: step-counter;
+    }
+
+    code.inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background-color: var(--parchment-sunken);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      color: var(--forest);
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    footer.site-footer {
+      border-top: 2px solid var(--ink);
+      background-color: var(--parchment-sunken);
+      padding: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       Compact Resume Mode Toggle
+       ========================================================================== */
+    body.resume-mode .hero-card {
+      box-shadow: none;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    body.resume-mode .kpi-strip,
+    body.resume-mode #deployment-notes {
+      display: none;
+    }
+
+    body.resume-mode section.survey-section {
+      margin-bottom: 1.9rem;
+    }
+
+    /* ==========================================================================
+       Print Stylesheet for One-Click PDF / Resume Export
+       ========================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+
+      .telemetry-strip,
+      header.site-header,
+      .filter-row,
+      .action-controls,
+      #deployment-notes {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero-card {
+        grid-template-columns: 1fr auto;
+        box-shadow: none !important;
+        border: 1px solid #000000;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .project-card,
+      .skill-card,
+      .exp-row,
+      .panel-box,
+      .pub-card,
+      .ref-card {
+        box-shadow: none !important;
+        border: 1px solid #444444;
+        break-inside: avoid;
+      }
+
+      .projects-grid,
+      .skills-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-compass-plate {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1rem;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid,
+      .skills-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 1.35rem;
+        box-shadow: 4px 4px 0 var(--forest);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Satellite Telemetry & Coordinate Bar -->
+  <div class="telemetry-strip">
+    <div class="telemetry-group">
+      <span><span class="sat-beacon"></span>EO &amp; GEOSPATIAL TELEMETRY // WGS84 · EPSG:4326</span>
+      <span>LOCATION: GWALIOR / NEW DELHI</span>
+    </div>
+    <div class="telemetry-group">
+      <span>UGC-NET (GEOGRAPHY)</span>
+      <span>GATE GEOMATICS (SCORE 343 · RANK 377)</span>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link">
+        <!-- Minimal SVG Compass Emblem -->
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="#1b3b2b" stroke-width="1.8" fill="#fbf9f4" />
+          <circle cx="18" cy="18" r="11.5" stroke="#9c7634" stroke-width="1" stroke-dasharray="2 2" />
+          <polygon points="18,4 21.2,18 18,15.2 14.8,18" fill="#b8522a" />
+          <polygon points="18,32 14.8,18 18,20.8 21.2,18" fill="#1b3b2b" />
+          <circle cx="18" cy="18" r="2.2" fill="#9c7634" stroke="#1b3b2b" stroke-width="1" />
+        </svg>
+        <div>
+          <span class="brand-name">Maneesh Yadav</span>
+          <span class="brand-tagline">GEOSPATIAL &amp; REMOTE SENSING · 10+ YRS</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Key Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials &amp; Pubs</a>
+        <a href="https://www.linkedin.com/in/maneesh-yadav-55a46034" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Mannugithub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="action-controls">
+        <button id="portfolioBtn" class="btn active-view" type="button">Portfolio</button>
+        <button id="resumeBtn" class="btn" type="button">Resume</button>
+        <button id="printPdfBtn" class="btn btn-print" type="button">Print PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-container">
+    <!-- Hero Card -->
+    <section class="hero-card" aria-label="Profile Summary">
+      <div>
+        <div class="hero-kicker">◈ Geospatial &amp; Remote Sensing Specialist · 10+ Years Experience</div>
+        <h1>Maneesh Yadav</h1>
+        <div class="hero-subtitle">Remote Sensing Engineer &amp; Manager · GIS, Earth Observation &amp; ML</div>
+        <p class="hero-bio">
+          Seeking a position to utilize my skills and abilities in the Geospatial Industry with integration of
+          Machine Learning and Natural Resource Management (NRM) that offers professional growth while being
+          resourceful, innovative, and flexible.
+        </p>
+        <div class="hero-contact-bar">
+          <span>✉ <a href="mailto:yadavsd480@gmail.com">yadavsd480@gmail.com</a></span>
+          <span>☎ <a href="tel:+918770485862">+91-8770485862</a></span>
+          <span>⌖ Gwalior / New Delhi</span>
+          <span>in <a href="https://www.linkedin.com/in/maneesh-yadav-55a46034" target="_blank" rel="noopener noreferrer">linkedin.com/in/maneesh-yadav-55a46034</a></span>
+          <span>⌘ <a href="https://github.com/Mannugithub" target="_blank" rel="noopener noreferrer">https://github.com/Mannugithub</a></span>
+        </div>
+      </div>
+
+      <div class="hero-compass-plate">
+        <svg width="78" height="78" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" stroke="#1b3b2b" stroke-width="2" fill="#fbf9f4" />
+          <circle cx="40" cy="40" r="27" stroke="#9c7634" stroke-width="1" stroke-dasharray="3 2" />
+          <line x1="40" y1="6" x2="40" y2="74" stroke="#cfc5b0" stroke-width="1" />
+          <line x1="6" y1="40" x2="74" y2="40" stroke="#cfc5b0" stroke-width="1" />
+          <polygon points="40,10 46,40 40,34 34,40" fill="#b8522a" />
+          <polygon points="40,70 34,40 40,46 46,40" fill="#1b3b2b" />
+          <circle cx="40" cy="40" r="3.5" fill="#9c7634" stroke="#1b3b2b" stroke-width="1.2" />
+          <text x="40" y="9" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" font-weight="700" fill="#1b3b2b">N</text>
+        </svg>
+        <div class="hero-compass-caption">SURVEY &amp; EO<br />GWALIOR / NEW DELHI</div>
+      </div>
+    </section>
+
+    <!-- Key Highlights Strip -->
+    <div class="kpi-strip" aria-label="Key Highlights">
+      <div class="kpi-box">
+        <div class="kpi-value">10+ Yrs</div>
+        <div class="kpi-label">Geospatial &amp; RS Experience</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-value">AIR 377</div>
+        <div class="kpi-label">GATE Geomatics (Score 343)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-value">UGC-NET</div>
+        <div class="kpi-label">Geography Qualified (2024)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-value">5 Papers</div>
+        <div class="kpi-label">Journal &amp; Congress Works</div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         1. Key Skills Section
+         ======================================================================== -->
+    <section id="skills" class="survey-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">01 /</span>
+          <h2 class="section-heading">Key Skills</h2>
+        </div>
+        <span class="section-note">PROGRAMMING · DATABASES · GIS &amp; IMAGE PROCESSING · CLOUD &amp; FIELD</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-cat">Programming &amp; Web GIS</span>
+            <span class="skill-badge">CLOUD &amp; WEB</span>
+          </div>
+          <div class="skill-items">
+            <span class="skill-pill">Google Earth Engine</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">R</span>
+            <span class="skill-pill">HTML5</span>
+            <span class="skill-pill">CSS</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">OpenLayers</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-cat">Databases</span>
+            <span class="skill-badge">SPATIAL &amp; RELATIONAL</span>
+          </div>
+          <div class="skill-items">
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">PostGIS</span>
+            <span class="skill-pill">MS Access</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-cat">GIS &amp; Image Processing</span>
+            <span class="skill-badge">DESKTOP · SERVER · RS</span>
+          </div>
+          <div class="skill-items">
+            <span class="skill-pill">ArcGIS Desktop</span>
+            <span class="skill-pill">ArcGIS Pro</span>
+            <span class="skill-pill">QGIS</span>
+            <span class="skill-pill">GeoServer</span>
+            <span class="skill-pill">Global Mapper</span>
+            <span class="skill-pill">ERDAS IMAGINE</span>
+            <span class="skill-pill">ENVI</span>
+            <span class="skill-pill">MATLAB</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-cat">Cloud &amp; Field Tech</span>
+            <span class="skill-badge">INFRA &amp; SENSORS</span>
+          </div>
+          <div class="skill-items">
+            <span class="skill-pill">Google Cloud Platform</span>
+            <span class="skill-pill">UAV</span>
+            <span class="skill-pill">Arduino-based IoT</span>
+            <span class="skill-pill">Windows</span>
+            <span class="skill-pill">Linux Ubuntu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2. Featured Geospatial Projects & Experience
+         ======================================================================== -->
+    <section id="projects" class="survey-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">02 /</span>
+          <h2 class="section-heading">Featured Geospatial Projects &amp; Experience</h2>
+        </div>
+        <span class="section-note">FILTER BY DOMAIN</span>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter projects by domain">
+        <button class="filter-chip active" data-domain="all" type="button">All</button>
+        <button class="filter-chip" data-domain="crop" type="button">Crop &amp; Yield Analytics</button>
+        <button class="filter-chip" data-domain="agroforestry" type="button">Agroforestry &amp; NRM</button>
+        <button class="filter-chip" data-domain="webgis" type="button">Web GIS &amp; Python</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- 1. Star Agribazaar -->
+        <article class="project-card" data-domain="crop webgis">
+          <div>
+            <div class="project-meta">
+              <span>Remote Sensing Engineer &amp; Manager</span>
+              <span class="project-org">July 2025 – Present</span>
+            </div>
+            <h3 class="project-title">Star Agribazaar Technologies Pvt. Ltd.</h3>
+            <p class="project-summary">
+              Automated multi-temporal satellite pipelines, crop health &amp; yield forecasting, and seasonal risk
+              assessments across Uttarakhand and Uttar Pradesh for Rabi and Kharif seasons.
+            </p>
+            <ul class="project-bullets">
+              <li>Crop acreage mapping across Uttarakhand &amp; Uttar Pradesh using multi-temporal satellite imagery.</li>
+              <li>Yield &amp; health analysis integrating NDVI, EVI, LSWI, and biophysical parameters.</li>
+              <li>Pipeline optimization via Google Earth Engine, Python, and Google Cloud Platform; leading technical team for Rabi &amp; Kharif.</li>
+            </ul>
+          </div>
+          <div class="stack-tags">
+            <span class="stack-tag">GEE</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">GCP</span>
+            <span class="stack-tag">NDVI · EVI · LSWI</span>
+          </div>
+        </article>
+
+        <!-- 2. ICAR-CAFRI NMSHE -->
+        <article class="project-card" data-domain="agroforestry crop">
+          <div>
+            <div class="project-meta">
+              <span>Project Associate (NMSHE Project)</span>
+              <span class="project-org">Mar 2022 – June 2025</span>
+            </div>
+            <h3 class="project-title">ICAR – Central Agroforestry Research Institute (CAFRI)</h3>
+            <p class="project-summary">
+              Multi-fusion geospatial modeling for agroforestry, Trees Outside Forest (ToF), carbon &amp; biomass
+              stocks, decadal soil erosion, and paddy crop yield estimation.
+            </p>
+            <ul class="project-bullets">
+              <li>Agroforestry and Tree Outside Forest (ToF) potential &amp; area estimation via multi-fusion geospatial data.</li>
+              <li>Biomass estimation, carbon stock analysis, and decadal soil erosion modeling based on RUSLE.</li>
+              <li>Paddy crop yield estimation using multi-fusion remote sensing data on Google Earth Engine.</li>
+            </ul>
+          </div>
+          <div class="stack-tags">
+            <span class="stack-tag">Multi-Fusion RS</span>
+            <span class="stack-tag">Biomass &amp; Carbon</span>
+            <span class="stack-tag">RUSLE</span>
+            <span class="stack-tag">GEE</span>
+          </div>
+        </article>
+
+        <!-- 3. World Agroforestry Center -->
+        <article class="project-card" data-domain="agroforestry">
+          <div>
+            <div class="project-meta">
+              <span>GIS Consultant</span>
+              <span class="project-org">Aug 2020 – Feb 2022</span>
+            </div>
+            <h3 class="project-title">World Agroforestry Center (ICRAF)</h3>
+            <p class="project-summary">
+              Spatial assessment of agroforestry systems and tree species distribution using Machine Learning and
+              geospatial analytics.
+            </p>
+            <ul class="project-bullets">
+              <li>Evaluated agroforestry and tree species using Machine Learning and geospatial approaches.</li>
+            </ul>
+          </div>
+          <div class="stack-tags">
+            <span class="stack-tag">Machine Learning</span>
+            <span class="stack-tag">Agroforestry</span>
+            <span class="stack-tag">Spatial Analysis</span>
+          </div>
+        </article>
+
+        <!-- 4. Haryana Space Application Center -->
+        <article class="project-card" data-domain="webgis">
+          <div>
+            <div class="project-meta">
+              <span>Project Fellow</span>
+              <span class="project-org">Mar 2017 – Sep 2017</span>
+            </div>
+            <h3 class="project-title">Haryana Space Application Center (HARSAC)</h3>
+            <p class="project-summary">
+              Geospatial hazard and drainage study mapping waterlogging and flash flood zones in Gurugram, Haryana.
+            </p>
+            <ul class="project-bullets">
+              <li>Assessed waterlogging and flash flood zones of Gurugram, Haryana using GIS and remote sensing.</li>
+            </ul>
+          </div>
+          <div class="stack-tags">
+            <span class="stack-tag">Gurugram</span>
+            <span class="stack-tag">Flash Floods</span>
+            <span class="stack-tag">Waterlogging</span>
+          </div>
+        </article>
+
+        <!-- 5. ICAR-IISWC -->
+        <article class="project-card" data-domain="agroforestry">
+          <div>
+            <div class="project-meta">
+              <span>Senior Research Fellow</span>
+              <span class="project-org">Aug 29, 2015 – Mar 22, 2017</span>
+            </div>
+            <h3 class="project-title">ICAR – Indian Institute of Soil and Water Conservation (IISWC)</h3>
+            <p class="project-summary">
+              Basin-scale climate change hydrological modeling on the Narmada Basin and OBIA-based agroforestry
+              feature extraction under NICRA.
+            </p>
+            <ul class="project-bullets">
+              <li>Climate change study on Narmada Basin using ArcGIS, ArcSWAT, and ERDAS IMAGINE.</li>
+              <li>Assessment of agroforestry using OBIA-based feature extraction under the NICRA project.</li>
+            </ul>
+          </div>
+          <div class="stack-tags">
+            <span class="stack-tag">ArcGIS</span>
+            <span class="stack-tag">ArcSWAT</span>
+            <span class="stack-tag">ERDAS IMAGINE</span>
+            <span class="stack-tag">OBIA · NICRA</span>
+          </div>
+        </article>
+
+        <!-- 6. Global Coordinates -->
+        <article class="project-card" data-domain="webgis">
+          <div>
+            <div class="project-meta">
+              <span>Geospatial Expert</span>
+              <span class="project-org">Aug 20, 2014 – July 11, 2015</span>
+            </div>
+            <h3 class="project-title">Global Coordinates</h3>
+            <p class="project-summary">
+              Precision spatial chart production preparing aeronautical charts with structured cartographic workflows.
+            </p>
+            <ul class="project-bullets">
+              <li>Prepared aeronautical charts with geospatial mapping and cartographic quality control.</li>
+            </ul>
+          </div>
+          <div class="stack-tags">
+            <span class="stack-tag">Aeronautical Charts</span>
+            <span class="stack-tag">Cartography</span>
+            <span class="stack-tag">GIS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. Full Experience Chronology
+         ======================================================================== -->
+    <section id="experience" class="survey-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">03 /</span>
+          <h2 class="section-heading">Career Experience Log</h2>
+        </div>
+        <span class="section-note">2014 – PRESENT</span>
+      </div>
+
+      <div class="exp-timeline">
+        <div class="exp-row">
+          <div class="exp-top">
+            <h3 class="exp-role">Remote Sensing Engineer &amp; Manager</h3>
+            <span class="exp-dates">July 2025 – Present</span>
+          </div>
+          <div class="exp-org">Star Agribazaar Technologies Pvt. Ltd.</div>
+          <ul class="exp-list">
+            <li>Crop Acreage Mapping: Automated pipelines for large-scale crop classification and acreage estimation across Uttarakhand and Uttar Pradesh using multi-temporal satellite imagery.</li>
+            <li>Yield &amp; Health Analysis: Crop yield forecasting and real-time health monitoring integrating NDVI, EVI, LSWI, and biophysical parameters.</li>
+            <li>Pipeline Optimization: Leveraged Google Earth Engine (GEE), Python, and Google Cloud Platform (GCP) to accelerate regional assessments.</li>
+            <li>Strategic Management: Leading a technical team delivering geospatial solutions for Rabi and Kharif seasons focused on precision agriculture and risk assessment.</li>
+          </ul>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-top">
+            <h3 class="exp-role">Project Associate (NMSHE Project)</h3>
+            <span class="exp-dates">Mar 2022 – June 2025</span>
+          </div>
+          <div class="exp-org">ICAR – Central Agroforestry Research Institute (CAFRI)</div>
+          <ul class="exp-list">
+            <li>Agroforestry and Tree Outside Forest (ToF) potential and area estimation using multi-fusion geospatial data.</li>
+            <li>Biomass estimation, carbon stock analysis, and decadal soil erosion based on RUSLE.</li>
+            <li>Paddy crop yield estimation using multi-fusion remote sensing data based on Google Earth Engine.</li>
+          </ul>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-top">
+            <h3 class="exp-role">GIS Consultant</h3>
+            <span class="exp-dates">Aug 2020 – Feb 2022</span>
+          </div>
+          <div class="exp-org">World Agroforestry Center</div>
+          <ul class="exp-list">
+            <li>Assessment of agroforestry and tree species using Machine Learning and geospatial approach.</li>
+          </ul>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-top">
+            <h3 class="exp-role">Project Fellow</h3>
+            <span class="exp-dates">Mar 2017 – Sep 2017</span>
+          </div>
+          <div class="exp-org">Haryana Space Application Center</div>
+          <ul class="exp-list">
+            <li>Study of waterlogging and flash flood zone of Gurugram, Haryana.</li>
+          </ul>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-top">
+            <h3 class="exp-role">Senior Research Fellow</h3>
+            <span class="exp-dates">Aug 29, 2015 – Mar 22, 2017</span>
+          </div>
+          <div class="exp-org">ICAR – Indian Institute of Soil and Water Conservation (IISWC) / Central Agroforestry</div>
+          <ul class="exp-list">
+            <li>Climate change study on Narmada Basin using ArcGIS, ArcSWAT, ERDAS IMAGINE, etc.</li>
+            <li>Assessment of agroforestry using OBIA-based feature extraction under NICRA project.</li>
+          </ul>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-top">
+            <h3 class="exp-role">Geospatial Expert</h3>
+            <span class="exp-dates">Aug 20, 2014 – July 11, 2015</span>
+          </div>
+          <div class="exp-org">Global Coordinates</div>
+          <ul class="exp-list">
+            <li>Prepared aeronautical charts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. Education & Credentials
+         ======================================================================== -->
+    <section id="credentials" class="survey-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">04 /</span>
+          <h2 class="section-heading">Education &amp; Credentials</h2>
+        </div>
+        <span class="section-note">DEGREES · NATIONAL EXAMS · TRAININGS &amp; CERTIFICATES</span>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="panel-box">
+          <h3>Educational Qualifications</h3>
+          <div class="edu-item">
+            <div class="edu-title">M.Sc. — GIS &amp; Remote Sensing</div>
+            <div class="edu-school">Jiwaji University, Gwalior</div>
+            <div class="edu-score">Year of Passing: 2014 · 71.27%</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title">Diploma — Geoinformatics (Spatial Planning)</div>
+            <div class="edu-school">Centre for Environment &amp; Development, Kerala</div>
+            <div class="edu-score">Year of Passing: 2011 · Grade A</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title">B.Engg. — Computer Science &amp; Engineering</div>
+            <div class="edu-school">RGPV University, Bhopal</div>
+            <div class="edu-score">Year of Passing: 2010 · 64.5%</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Credentials, Trainings &amp; Certificates</h3>
+          <ul class="cred-list">
+            <li><strong>UGC-NET 2024</strong> (Ph.D. Only) qualified in Geography Subject</li>
+            <li><strong>GATE 2023</strong> qualified (Subject: Geomatics Engineering), Score: 343, Rank: 377</li>
+            <li><strong>12 Days Training Certificate:</strong> UAV Remote Sensing Technological Advances and its Applications — North Eastern Space Application Center (NESAC), Meghalaya</li>
+            <li><strong>21 Days Training:</strong> National Geospatial Program — DST Winter School on National Geospatial Technologies (Level 2) in "Advance geospatial technologies for assessment and monitoring of land degradation in changing climate"</li>
+            <li><strong>NASA Applied Remote Sensing Training Program (Online, Oct 2021):</strong> "Using Earth Observations for Pre and Post Fire Monitoring"</li>
+            <li><strong>NASA Applied Remote Sensing Training Program (Online, Oct 2021):</strong> "Agriculture Crop Classification with Synthetic Aperture Radar and Optical Remote Sensing"</li>
+            <li><strong>Certificate:</strong> Hydrological Modelling using SWAT — ICAR-Indian Institute of Soil &amp; Water Conservation, Dehradun</li>
+            <li><strong>NCC B Certificate:</strong> Naval Wing with Grade B</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. Published Research Articles & References
+         ======================================================================== -->
+    <section id="publications" class="survey-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">05 /</span>
+          <h2 class="section-heading">Publications &amp; References</h2>
+        </div>
+        <span class="section-note">JOURNAL &amp; CONFERENCE ARTICLES · REFEREES</span>
+      </div>
+
+      <div class="two-col-grid">
+        <div>
+          <article class="pub-card">
+            <div class="pub-tag">Journal Paper · Current Science</div>
+            <div class="pub-title">Mapping of agroforestry systems and Salix species in Western Himalaya agro-climatic zone of India</div>
+            <div class="pub-authors">R. H. Rizvi, R. Vishnu, A. K. Handa, S. Ramanan, Maneesh Yadav, A. Mehdi, R. K. Singh, S. Londhe, S. K. Dhyani, J. Rizvi, Punam, Rameshwar Kumar and Naved Qaisar</div>
+            <div class="pub-venue">Current Science, vol. 121, no. 10, 25 November 2021</div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-tag">Conference Paper · 38th INCA International Congress</div>
+            <div class="pub-title">Application of object based classification for mapping trees on farmlands: a case study of Sundargarh district, Odisha</div>
+            <div class="pub-authors">R. H. Rizvi, Ram Newaj, Maneesh Yadav, Shefali Srivastava</div>
+            <div class="pub-venue">38th INCA International Congress on Emerging Technologies in Cartography</div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-tag">Conference Paper · ISPRS-GEOGLAM-ISRS</div>
+            <div class="pub-title">Mapping trees on farmlands in Koraput district of Odisha using OBIA method and high resolution satellite data</div>
+            <div class="pub-authors">R. H. Rizvi, Ram Newaj, Shefali Srivastava, Maneesh Yadav</div>
+            <div class="pub-venue">The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, Volume XLII-3/W6, 2019 ISPRS-GEOGLAM-ISRS Joint Int. Workshop on "Earth Observations for Agricultural Monitoring", 18–20 February 2019, New Delhi, India</div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-tag">Conference Paper · Indian Society of Geomatics</div>
+            <div class="pub-title">Object based approach for tree species identification and mapping on farmlands in Rajasthan, India</div>
+            <div class="pub-authors">Maneesh Yadav, R. H. Rizvi, A. K. Handa, R. K. Singh, Abbas Mehdi, S. K. Dhyani</div>
+            <div class="pub-venue">Presented in conference — Indian Society of Geomatics, Dec 2021</div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-tag">Conference Paper · National Seminar</div>
+            <div class="pub-title">Mitigating Soil Loss through Integrated Vegetative Cover: A Multi-Year Geospatial Analysis of the Sindh River Watershed Using RUSLE and Cloud-Based Remote Sensing</div>
+            <div class="pub-authors">Maneesh Yadav (Presenter), Mohd. Iltaza, Aman Qayum, Manish Kumar Mishra, S. N. Mohapatra</div>
+            <div class="pub-venue">Presented in conference — National Seminar On Watershed Management &amp; Societal Issues — 2026</div>
+          </article>
+        </div>
+
+        <div class="ref-stack">
+          <div class="ref-card">
+            <div class="ref-name">Dr. S. N. Mohapatra</div>
+            <div class="ref-desc">Coordinator of Centre of Remote Sensing and GIS, Head of School of Study of Earth Science, Jiwaji University Gwalior (M.P.)</div>
+            <div class="ref-contact">Academic Referee · Gwalior (M.P.)</div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-name">Rajkumar Singh</div>
+            <div class="ref-desc">Scientist - Geoinformatics, World Agroforestry Center - New Delhi</div>
+            <div class="ref-contact">Raj.Singh@cgiar.org</div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-name">Dr. Raza H. Rizvi</div>
+            <div class="ref-desc">Principal Scientist (Computer Science), ICAR - CSSRI Regional Research Station, Lucknow - 226 002</div>
+            <div class="ref-contact">Raza.Rizvi@icar.gov.in</div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-name">Dr. Sangram B. Chavan</div>
+            <div class="ref-desc">Senior Scientist (Forestry/Agroforestry), ICAR - NIASM, Pune (MH)</div>
+            <div class="ref-contact">Sangram.Bhanudas@icar.org.in</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. GitHub Pages Deployment Notes
+         ======================================================================== -->
+    <section id="deployment-notes" class="survey-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">06 /</span>
+          <h2 class="section-heading">GitHub Pages Deployment Notes</h2>
+        </div>
+        <span class="section-note">ZERO-BUILD STATIC HOSTING</span>
+      </div>
+
+      <div class="deploy-box">
+        <p>
+          This application is a self-contained single-file <code class="inline-code">index.html</code> with embedded
+          cartographic styles, domain filtering, resume toggle, and print/PDF layout.
+        </p>
+        <ol class="deploy-steps">
+          <li>Save or upload this file as <code class="inline-code">index.html</code> in the root of your GitHub repository (for example under <code class="inline-code">https://github.com/Mannugithub</code>).</li>
+          <li>Commit and push <code class="inline-code">index.html</code> to your default branch (such as <code class="inline-code">main</code>).</li>
+          <li>In GitHub, open <strong>Settings → Pages</strong>, set <strong>Source</strong> to <em>Deploy from a branch</em>, choose your branch and <code class="inline-code">/ (root)</code> folder, and save to publish.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        MANEESH YADAV · GWALIOR / NEW DELHI ·
+        <a href="https://www.linkedin.com/in/maneesh-yadav-55a46034" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/Mannugithub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div>DECLARED ACCURATE · READY FOR GITHUB PAGES</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Filtering, View Mode & Print Script -->
+  <script>
+    (function () {
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const projectCards = document.querySelectorAll('.project-card');
+      const portfolioBtn = document.getElementById('portfolioBtn');
+      const resumeBtn = document.getElementById('resumeBtn');
+      const printPdfBtn = document.getElementById('printPdfBtn');
+
+      // Filter geospatial projects by domain tag
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const selectedDomain = chip.getAttribute('data-domain');
+
+          filterChips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+
+          projectCards.forEach((card) => {
+            const domains = (card.getAttribute('data-domain') || '').split(' ');
+            const isMatch = selectedDomain === 'all' || domains.includes(selectedDomain);
+            card.style.display = isMatch ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // Switch between Portfolio and compact Resume view
+      portfolioBtn.addEventListener('click', () => {
+        document.body.classList.remove('resume-mode');
+        portfolioBtn.classList.add('active-view');
+        resumeBtn.classList.remove('active-view');
+      });
+
+      resumeBtn.addEventListener('click', () => {
+        document.body.classList.add('resume-mode');
+        resumeBtn.classList.add('active-view');
+        portfolioBtn.classList.remove('active-view');
+      });
+
+      // Trigger browser print / save-as-PDF dialog
+      printPdfBtn.addEventListener('click', () => {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
